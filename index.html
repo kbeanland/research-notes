@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Kevin Beanland on using AI in mathematics and how to request access to working drafts.">
+
+<title>AI research notes</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+
+<style type="text/css">:root {
+--paper: #f8f9fa;
+--panel: #fff;
+--ink: #162132;
+--body: #384456;
+--quiet: #586679;
+--accent: #003087;
+--line: #d8dee5;
+--serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+--rail: 0px;
+color-scheme: light;
+color: var(--body);
+background: var(--paper);
+font: 100%/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+scroll-padding-top: 1.6rem;
+}
+:root[data-mode=dark] {
+color-scheme: dark;
+--paper: #151b26;
+--panel: #1d2735;
+--ink: #f1f3f6;
+--body: #d6dce6;
+--quiet: #adbbcd;
+--accent: #91beff;
+--line: #374457;
+}
+* { box-sizing: border-box; }
+[hidden], .sun, [data-mode=dark] .moon { display: none !important; }
+[data-mode=dark] .sun { display: block !important; }
+body { width: min(89%, 66rem); margin: auto; }
+p, h1, h2, h3 { margin: 0; }
+a { color: var(--accent); text-underline-offset: .19em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: -6rem; padding: .6rem; background: var(--panel); }
+.skip:focus { top: .5rem; }
+header, nav, footer { display: flex; align-items: center; }
+header, footer { gap: 2rem; padding: 1.45rem 0; }
+header { border-bottom: 1px solid var(--line); }
+header a, footer a { text-decoration: none; }
+header a:hover, footer a:hover { text-decoration: underline; }
+.brand { font: 600 1.25rem/1.2 var(--serif); letter-spacing: -.025em; color: var(--ink); }
+.brand::before { content: "←"; color: var(--accent); margin-right: .6rem; font-family: system-ui, sans-serif; font-weight: 400; }
+nav { margin-left: auto; gap: 2rem; font-size: .94rem; font-weight: 500; }
+button { padding: 0; font: inherit; color: inherit; background: transparent; cursor: pointer; }
+#theme { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); }
+#theme:hover { color: var(--accent); border-color: var(--accent); }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2.6rem 0 2.25rem; }
+.figure { width: 21%; color: var(--accent); margin-right: 2.75%; }
+.subject { color: var(--accent); font-size: .78rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { color: var(--ink); font-family: var(--serif); line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.65rem); font-weight: 500; letter-spacing: -.051em; margin: .6rem 0 0 -.035em; }
+.opening { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(16rem, 1fr); gap: 6%; align-items: start; }
+.ai-intro p:first-child { color: var(--ink); font: 500 clamp(1.26rem, 1.87vw, 1.56rem)/1.44 var(--serif); letter-spacing: -.011em; }
+.opening p + p { margin-top: 1.05em; }
+.disclosure { border-top: 2px solid var(--accent); font-size: .935rem; color: var(--quiet); padding-top: 1.05rem; }
+.disclosure strong { font: 600 1.3rem/1.25 var(--serif); letter-spacing: -.018em; color: var(--ink); }
+.disclosure p + p { margin-top: .75rem; }
+.request {
+display: inline-block; background: var(--accent); color: var(--panel); border-radius: .28rem;
+padding: .58rem 1.15rem; text-decoration: none; font-weight: 600; margin-top: .35rem;
+}
+.request:hover { text-decoration: underline; }
+.disclosure p:last-child { font-size: .9rem; margin-top: .6rem; }
+footer { border-top: 1px solid var(--line); justify-content: space-between; font-size: .94rem; margin-top: 2rem; padding-bottom: 3.2rem; }
+@media (max-width: 800px) {
+.opening { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+.disclosure { padding-left: 1.2rem; border-top: 0; border-left: 2px solid var(--accent); padding-top: 0; }
+.figure { margin-right: 0; }
+nav, header { gap: 1.3rem; }
+}
+@media (max-width: 585px) {
+header { flex-wrap: wrap; gap: .9rem; padding: 1.1rem 0; }
+nav { order: 2; width: 100%; gap: 1.6rem; }
+#theme { margin-left: auto; }
+.masthead { position: relative; padding: 2.3rem 0 1.7rem; }
+.subject { font-size: .68rem; letter-spacing: .115em; }
+.figure { width: 30%; position: absolute; top: 2.3rem; right: 0; }
+h1 { font-size: clamp(2.4rem, 10.2vw, 3.15rem); max-width: 10.8ch; margin-top: .85rem; }
+h2 { margin-top: 2.65rem; }
+}
+</style>
+</head>
+
+<body>
+
+
+
+
+
+<a class="skip" href="#home">Skip to main content</a>
+<header>
+  <a class="brand" href="https://kbeanland.github.io/">Kevin Beanland</a>
+  <nav aria-label="Sections">
+    <a href="#access">Reading the drafts</a>
+  </nav>
+  <button id="theme" type="button" hidden aria-label="Switch to dark mode">
+    <svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+      <g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" /></g>
+    </svg>
+  </button>
+</header>
+<div role="main">
+<div class="masthead" id="home">
+<div>
+<p><span class="subject">Banach space theory</span></p>
+<h1 id="ai-discoveries">AI research notes</h1>
+</div>
+<svg class="figure" viewbox="-120 -78 240 156" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+  <g transform="rotate(-21) skewX(15) scale(1 .68)">
+    <path d="M-104 0H104M0-104V104" opacity=".5" />
+    <g id="quadrant">
+      <path d="M0-79L79 0M0-79C13-79 79-13 79 0M0-79C25-79 79-25 79 0M0-79C35-79 79-35 79 0M0-79A79 79 0 0 1 79 0M0-79C52-79 79-52 79 0M0-79C61-79 79-61 79 0M0-79C69-79 79-69 79 0M0-79C77-79 79-77 79 0M0-79H79V0" />
+    </g>
+    <use href="#quadrant" transform="rotate(90)" />
+    <use href="#quadrant" transform="rotate(180)" />
+    <use href="#quadrant" transform="rotate(270)" />
+    <circle r="3" fill="currentColor"></circle>
+  </g>
+</svg>
+</div>
+<div class="opening">
+<div class="ai-intro">
+<p>Like many mathematicians, I’ve been asking AI programs to tackle problems central to my research. I expected them to make progress, but I never thought I’d see this much in my lifetime. I find myself addicted to testing the boundaries.</p>
+<p>I usually begin with one of my papers. Can AI settle a question we left open? How much further can it take an idea we developed? Anyone with access to the same software may well be able to generate the same results.</p>
+<p>For now, I’ve chosen not to post these drafts on <a href="https://hexagonmath.org/">Hexagon</a>. I find the sheer number of apparent breakthroughs in each day’s <a href="https://hexagonmath.org/search">new submissions</a> both fascinating and disorienting. I hope mathematics soon settles into a pace that gives us time to check the proofs and understand the ideas behind them.</p>
+<p>I’ll keep revisiting my work to see how far these programs can go. What interests me most is whether they can lead us to discoveries we wouldn’t have thought possible.</p>
+</div>
+<div id="access" class="disclosure">
+<p><strong>Reading the drafts</strong></p>
+<p>AI wrote these manuscripts. I contributed very little to the arguments and make no claim to authorship or to understanding the proofs. I’d welcome help checking them.</p>
+<p>I share individual drafts and their abstracts by invitation. If you’d like to read one, tell me which question interests you and include your GitHub username if you have one.</p>
+<p><a href="mailto:beanlandk@wlu.edu?subject=AI%20research%20notes%20%E2%80%94%20access%20request&amp;body=Dear%20Kevin%2C%0A%0AI%E2%80%99m%20interested%20in%20reading%20a%20draft%20about%20%5Btopic%5D.%0A%0AMy%20GitHub%20username%20is%20%5Busername%2C%20if%20applicable%5D.%0A%0A%5BYour%20name%5D" class="request">Request access</a></p>
+<p><a href="mailto:beanlandk@wlu.edu">beanlandk@wlu.edu</a></p>
+</div>
+</div>
+<footer>
+  <a href="https://kbeanland.github.io/">Kevin Beanland</a>
+  <a href="#home">Back to top ↑</a>
+</footer>
+</div>
+<script>(() => {
+  const get = id => document.getElementById(id);
+  const theme = get("theme");
+  function setTheme(mode) {
+    document.documentElement.dataset.mode = mode;
+    theme.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  let preferred = "light";
+  try { preferred = localStorage.getItem("kb-theme") || preferred; } catch {}
+  setTheme(preferred);
+  theme.hidden = false;
+  theme.onclick = () => {
+    const mode = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
+    setTheme(mode);
+    try { localStorage.setItem("kb-theme", mode); } catch {}
+  };
+})();
+</script>
+
+
+
+
+
+
+</body></html>
